@@ -1,5 +1,5 @@
 param(
-    [string]$SourceDir = "C:\Users\sagarbathe\fabric_shortcuts_downstream_usage\scripts\_report_out",
+    [string]$SourceDir = "C:\Users\sagarbathe\fabric_shortcuts_monitoring_accelerator\scripts\_report_out",
     [string]$WorkspaceId = "c5c50c6e-30d1-4d2e-8766-d82917e13592",
     [string]$DisplayName = "RPT_ShortcutMonitoring",
     [string]$Description = "Sample Power BI report over SM_ShortcutMonitoring: Executive Summary, Copy Events, Duplicate Shortcuts, and Inventory & Churn pages.",

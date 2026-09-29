@@ -221,8 +221,8 @@ if "sparkKafka" not in ENABLED_ENGINES:
     notebookutils.notebook.exit("skipped: sparkKafka engine disabled in config")
 
 # Scale-out: bounds concurrency for the per-workspace JobInstanceId->ExecutingPrincipalId Kusto
-# correlation fan-out below (the single worst bottleneck identified for this fork - see
-# SCALEOUT-HANDOFF.md #2) - I/O-bound Kusto/REST calls, not CPU-bound.
+# correlation fan-out below (the single worst bottleneck identified for scale - see design doc
+# §15.1/§15.2) - I/O-bound Kusto/REST calls, not CPU-bound.
 MAX_WORKERS = int(config.get("orchestration", {}).get("maxParallelWorkers", 8))
 
 

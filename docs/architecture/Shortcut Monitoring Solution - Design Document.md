@@ -18,9 +18,9 @@ Section 14 records an alternate approach (OneLake Diagnostics + Delta History co
 that was researched as an alternative to OpenLineage for Spark-engine detection but was **not** the
 approach ultimately implemented (kept for reference/comparison only).
 
-Section 15 documents this repo's specific fork: a **scale-out** rebuild of the notebooks in §13 for
-100s of monitored workspaces/capacities (this repo, `fabric_shortcuts_monitoring_accelerator`), where
-§0-§14 describe the original solution (`fabric_shortcuts_downstream_usage`) it was forked from.
+Section 15 documents this solution's **scale-out design**: a rebuild of the notebooks in §13 to
+handle 100s of monitored workspaces/capacities. §0-§14 describe the earlier single/few-workspace
+design and implementation this scale-out work builds on.
 
 ---
 
@@ -1221,14 +1221,13 @@ other security signals).
 
 ## 15. Scale-Out Design (100s of monitored workspaces, multiple capacities)
 
-This repo (`fabric_shortcuts_monitoring_accelerator`) is a fork of the original single/few-workspace
-solution (`fabric_shortcuts_downstream_usage`), rebuilt to handle **100s of monitored workspaces
-across multiple capacities, with 100s of notebooks running concurrently**. Everything in §0-§14
-above still applies unchanged — this section documents only what's different for scale.
+This solution is built to handle **100s of monitored workspaces across multiple capacities, with
+100s of notebooks running concurrently**. Everything in §0-§14 above still applies unchanged — this
+section documents only what's different for scale.
 
-### 15.1 Why a scale-out fork was needed (bottleneck analysis)
+### 15.1 Why a scale-out design was needed (bottleneck analysis)
 
-The original implementation is **3 sequential notebook activities in one pipeline**, each looping
+A naive implementation runs **3 sequential notebook activities in one pipeline**, each looping
 over monitored workspaces in a **plain single-threaded Python `for` loop** — no Fabric pipeline
 `ForEach` fan-out, no parallelism, one shared Lakehouse, one shared `FactCopyEvent` table. Fine for
 1-2 workspaces; breaks down at 100s:
@@ -1245,7 +1244,7 @@ over monitored workspaces in a **plain single-threaded Python `for` loop** — n
 | Orchestrator pipeline | 3 fixed sequential activities, no `ForEach`/concurrency at the pipeline level. |
 | `config.json` monitored-workspace list | Static, hand-maintained array — an operational bottleneck past a few dozen workspaces. |
 
-### 15.2 What's implemented in this fork
+### 15.2 What's implemented for scale
 
 **#1 — Parallelize the per-workspace loops.** The serial Python `for` loops are I/O-bound (REST +
 JDBC + Kusto calls, not CPU-bound), so each was replaced with `concurrent.futures.ThreadPoolExecutor`
@@ -1274,11 +1273,11 @@ life of one run. The 2-REST-call Monitoring KQL DB discovery for a given workspa
 ever happens **once across the life of the solution**, not on every ~15-minute scheduled run — this
 was, by a wide margin, the single worst per-run cost at 100s of monitored workspaces. Workspaces
 where Monitoring isn't (yet) enabled are deliberately **not** persisted, so they're re-checked on
-future runs in case it's enabled later. The upstream `extraction_failures`/"DIAG: queried N
+future runs in case it's enabled later. The `extraction_failures`/"DIAG: queried N
 JobInstanceId(s)..." diagnostics are preserved inside the parallelized loop, just reported after
 `as_completed()` per workspace instead of inline in a serial loop.
 
-### 15.3 Deferred / out of scope for this fork
+### 15.3 Deferred / out of scope for now
 
 Mentioned here for context only — not implemented, and not blocking the above:
 

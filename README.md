@@ -6,13 +6,10 @@ downstream Lakehouse or Warehouse item — and correlates that with native Spark
 events. It flags duplicate shortcuts pointing at the
 same source across the tenant.
 
-This repo is a **scale-out fork** of
-[`fabric_shortcuts_downstream_usage`](https://github.com/sagarbathe/fabric_shortcuts_downstream_usage),
-re-engineered so the same detection logic can be run against **100s of monitored workspaces spread
-across multiple capacities, with 100s of notebook/query calls happening concurrently per run**,
-instead of the handful of workspaces the original solution was designed for. All detection rules,
-data model, and analytics layer are unchanged from the original — see **What's different from the
-original solution** below for exactly what this fork adds.
+This solution is designed for **scale-out**: the same detection logic runs against **100s of
+monitored workspaces spread across multiple capacities, with 100s of notebook/query calls happening
+concurrently per run**. See **Scale-out design highlights** below for the parallelization and
+caching this relies on.
 
 See [`docs/architecture/Shortcut Monitoring Solution - Design Document.md`](docs/architecture/Shortcut%20Monitoring%20Solution%20-%20Design%20Document.md)
 (§15 covers the scale-out design specifically) for the full design (architecture, data model,
@@ -23,13 +20,12 @@ column-by-column reference of every table/view in the solution's Lakehouse.
 **Scope:** only the **Spark** and **Warehouse** copy-event engines are implemented. **Dataflow Gen2
 detection is designed in the doc (§4.3) but not built** — planned for next version.
 
-## What's different from the original solution
+## Scale-out design highlights
 
-The original solution runs 3 sequential notebook activities in one pipeline, each looping over
+A naive implementation runs 3 sequential notebook activities in one pipeline, each looping over
 monitored workspaces in a plain single-threaded Python `for` loop — fine for a handful of
 workspaces, but it breaks down at 100s (linear runtime growth, Fabric REST/Kusto throttling risk).
-This fork keeps the exact same detection rules, data model, and analytics layer, and changes only
-the runtime/orchestration layer:
+This solution avoids that with:
 
 - **Parallelized per-workspace loops.** The serial `for` loops in all three notebooks
   (`NB_ShortcutInventory_DuplicateDetection`'s shortcut/item enumeration, `NB_CopyEventDetection_Warehouse`'s
@@ -44,14 +40,14 @@ the runtime/orchestration layer:
   (`queryServiceUri`) in a new Delta table, `DimMonitoringKqlConnection`, instead of rediscovering it
   via 2 REST calls on every 15-minute scheduled run.
 - Everything else — the detection engines, `FactCopyEvent`/`DimShortcut` schema, semantic model,
-  report, and Data Agent — is identical to the original solution; see design doc §15 for the full
-  bottleneck analysis, what's implemented vs. deferred, and verification status.
+  report, and Data Agent — is straightforward and unchanged by the above; see design doc §15 for the
+  full bottleneck analysis, what's implemented vs. deferred, and verification status.
 
 ## How detection works
 
 Two independent engines feed the same `FactCopyEvent` table, distinguished by `engine = 'Warehouse'`
 vs. `engine = 'SparkKafka'`. See design doc §13.3/§13.4 for the full narrative behind each, and §15
-for how each per-workspace step below is now fanned out in parallel in this fork.
+for how each per-workspace step below is now fanned out in parallel for scale.
 
 ### Warehouse engine (`NB_CopyEventDetection_Warehouse`)
 
@@ -96,8 +92,8 @@ flowchart TD
 ```
 
 > **Scale-out note:** the `JobInstanceId → ExecutingPrincipalId` correlation (folded into steps
-> H–K above) is the worst bottleneck in the original solution — one serial Kusto REST query per
-> monitored workspace, per run. This fork fans that loop out across a `ThreadPoolExecutor`
+> H–K above) is the worst bottleneck at scale — one serial Kusto REST query per
+> monitored workspace, per run. This solution fans that loop out across a `ThreadPoolExecutor`
 > (`config.orchestration.maxParallelWorkers`) and persists each workspace's resolved Monitoring KQL
 > connection info in a new `DimMonitoringKqlConnection` Delta table, so the 2-REST-call discovery
 > only ever happens once per workspace, not on every 15-minute run. See design doc §15.2.
