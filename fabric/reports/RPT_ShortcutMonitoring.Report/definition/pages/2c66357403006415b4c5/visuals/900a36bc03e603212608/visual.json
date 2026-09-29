@@ -1,0 +1,170 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "900a36bc03e603212608",
+  "position": {
+    "x": 20.317460317460316,
+    "y": 220.44444444444446,
+    "z": 2000,
+    "height": 450.031746031746,
+    "width": 1259.6825396825398,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "snapshot_ts"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.snapshot_ts",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "change_type"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.change_type",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "hosting_workspace_name"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.hosting_workspace_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "hosting_item_name"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.hosting_item_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "shortcut_name"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.shortcut_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "target_type"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.target_type",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "source_item_name"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.source_item_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "source_path"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.source_path",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shortcut Lifecycle Events'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

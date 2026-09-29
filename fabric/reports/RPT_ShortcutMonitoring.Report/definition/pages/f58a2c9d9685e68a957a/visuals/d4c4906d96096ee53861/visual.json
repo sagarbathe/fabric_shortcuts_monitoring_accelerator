@@ -1,0 +1,184 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "d4c4906d96096ee53861",
+  "position": {
+    "x": 135.25773195876289,
+    "y": 238.62542955326458,
+    "z": 4000,
+    "height": 481.64948453608247,
+    "width": 1144.7422680412371,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "Copy Event Detected At"
+                }
+              },
+              "queryRef": "FactCopyEvent.Copy Event Detected At",
+              "nativeQueryRef": "Copy Event Detected At"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "engine"
+                }
+              },
+              "queryRef": "FactCopyEvent.engine",
+              "nativeQueryRef": "engine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "hosting_workspace_name"
+                }
+              },
+              "queryRef": "FactCopyEvent.hosting_workspace_name",
+              "nativeQueryRef": "hosting_workspace_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "matched_shortcut_database"
+                }
+              },
+              "queryRef": "FactCopyEvent.matched_shortcut_database",
+              "nativeQueryRef": "matched_shortcut_database"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "matched_shortcut_name"
+                }
+              },
+              "queryRef": "FactCopyEvent.matched_shortcut_name",
+              "nativeQueryRef": "matched_shortcut_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "dest_table"
+                }
+              },
+              "queryRef": "FactCopyEvent.dest_table",
+              "nativeQueryRef": "dest_table"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactCopyEvent"
+                        }
+                      },
+                      "Property": "retention_pct"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(FactCopyEvent.retention_pct)",
+              "nativeQueryRef": "retention_pct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "is_shortcut_read_and_saved_as_is"
+                }
+              },
+              "queryRef": "FactCopyEvent.is_shortcut_read_and_saved_as_is",
+              "nativeQueryRef": "is_shortcut_read_and_saved_as_is"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "Source Shortcut Exists Now"
+                }
+              },
+              "queryRef": "FactCopyEvent.Source Shortcut Exists Now",
+              "nativeQueryRef": "Source Shortcut Exists Now"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Copy Event Detail'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

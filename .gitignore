@@ -1,0 +1,18 @@
+# Investigation spike, kept locally + in Fabric only, not published to GitHub
+fabric/notebooks/NB_OpenLineage_SparkLineageTest.Notebook/
+
+# Scripted-deployment local artifacts: real workspace ids/config + resolved-id state per workspace.
+# Never contains secrets (clientSecret is prompted interactively, never written to disk here).
+deploy/deploy.config.json
+deploy/.deploy-state.*.json
+
+
+# Word lock file
+~$*.docx
+
+# Python bytecode cache from ad-hoc local scripts
+__pycache__/
+
+# Scale-out-specific artifacts (architecture pptx / problem statement docx) to be supplied later
+Fabric Shortcut Monitoring Solution.pptx
+Problem statement.docx

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "8565504b1ad98fd1ad36",
+  "position": {
+    "x": 145.11111111111111,
+    "y": 340,
+    "z": 4500,
+    "height": 375,
+    "width": 1135,
+    "tabOrder": 4500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "username"
+                }
+              },
+              "queryRef": "FactCopyEvent.username",
+              "nativeQueryRef": "username"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "Copy Event Detected At"
+                }
+              },
+              "queryRef": "FactCopyEvent.Copy Event Detected At",
+              "nativeQueryRef": "Copy Event Detected At"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "engine"
+                }
+              },
+              "queryRef": "FactCopyEvent.engine",
+              "nativeQueryRef": "engine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "hosting_workspace_name"
+                }
+              },
+              "queryRef": "FactCopyEvent.hosting_workspace_name",
+              "nativeQueryRef": "hosting_workspace_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "hosting_item_name"
+                }
+              },
+              "queryRef": "FactCopyEvent.hosting_item_name",
+              "nativeQueryRef": "hosting_item_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "matched_shortcut_name"
+                }
+              },
+              "queryRef": "FactCopyEvent.matched_shortcut_name",
+              "nativeQueryRef": "matched_shortcut_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "dest_table"
+                }
+              },
+              "queryRef": "FactCopyEvent.dest_table",
+              "nativeQueryRef": "dest_table"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactCopyEvent"
+                    }
+                  },
+                  "Property": "is_shortcut_read_and_saved_as_is"
+                }
+              },
+              "queryRef": "FactCopyEvent.is_shortcut_read_and_saved_as_is",
+              "nativeQueryRef": "is_shortcut_read_and_saved_as_is"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'User Activity Detail'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

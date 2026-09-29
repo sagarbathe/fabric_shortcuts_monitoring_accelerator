@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "b8b31a25c0f855a3ac09",
+  "position": {
+    "x": 669.46031746031747,
+    "y": 0,
+    "z": 4000,
+    "height": 220.44444444444446,
+    "width": 610.53968253968253,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineClusteredColumnComboChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "snapshot_ts"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.snapshot_ts",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "Shortcuts Added"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.Shortcuts Added",
+              "active": true
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactShortcutInventoryDiff"
+                    }
+                  },
+                  "Property": "Shortcuts Removed"
+                }
+              },
+              "queryRef": "FactShortcutInventoryDiff.Shortcuts Removed",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Shortcut Churn Over Time'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
