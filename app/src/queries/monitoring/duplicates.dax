@@ -1,0 +1,12 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'FactDuplicateShortcutGroup'[duplicate_group_id],
+    'FactDuplicateShortcutGroup'[hosting_workspace_name],
+    'FactDuplicateShortcutGroup'[hosting_item_name],
+    'FactDuplicateShortcutGroup'[source_item_name],
+    'FactDuplicateShortcutGroup'[source_path],
+    'FactDuplicateShortcutGroup'[severity],
+    /*__FILTER_ARGUMENTS__*/
+    "Members", [Duplicate Shortcuts (rows)],
+    "Detected", [Duplicate Group Detected At]
+)

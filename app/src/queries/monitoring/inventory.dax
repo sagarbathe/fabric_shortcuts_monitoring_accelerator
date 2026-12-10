@@ -1,0 +1,11 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimShortcut'[hosting_workspace_name],
+    'DimShortcut'[hosting_item_name],
+    'DimShortcut'[hosting_item_type],
+    'DimShortcut'[target_type],
+    /*__FILTER_ARGUMENTS__*/
+    "Shortcuts", [Total Shortcuts],
+    "Snapshot", MAX('DimShortcut'[snapshot_ts])
+)
+ORDER BY [Shortcuts] DESC

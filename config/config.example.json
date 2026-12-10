@@ -21,6 +21,6 @@
     "tenantId": "00000000-0000-0000-0000-000000000000",
     "clientId": "00000000-0000-0000-0000-000000000000",
     "clientSecret": "<enter manually in the deployed config.json - do not commit this value>",
-    "note": "clientSecret is entered manually in the live config.json at Files/config/config.json in LH_ShortcutMonitoring. Key Vault-backed secret storage was considered and deliberately deferred - see docs/Shortcut Monitoring Solution - Design Document.md."
+    "note": "clientSecret is entered manually or uploaded by the deployer into live config.json at Files/config/config.json in LH_ShortcutMonitoring. Key Vault-backed secret storage is deferred. See docs/guides/configuration.md and docs/architecture/Shortcut Monitoring Solution - Design Document.md."
   }
 }

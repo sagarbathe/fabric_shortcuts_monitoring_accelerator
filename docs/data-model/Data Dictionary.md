@@ -128,6 +128,8 @@ since been deleted, and as a fallback lookup (alongside current `DimShortcut`) w
 | `detected_ts` | `STRING` | UTC timestamp when this duplicate group was last (re)computed. |
 
 **Not consumed** by either copy-event detection notebook — purely a control-plane governance signal.
+Count distinct `duplicate_group_id` values for the number of groups; counting
+membership rows counts shortcuts in groups, not groups.
 
 ---
 
@@ -148,7 +150,7 @@ engine.** This is the core fact table the whole solution exists to populate.
 
 | Column | Type | Description |
 |---|---|---|
-| `event_id` | `STRING` | Natural key. Warehouse: `{item_id}\|{distributed_statement_id}`. Spark/Kafka: `{lineage_file_path}\|{openlineage_run_id}`-style identifier unique per engine. |
+| `event_id` | `STRING` | Natural key. Warehouse: `{item_id}\|{distributed_statement_id}`. Spark/Kafka: `kafka\|{run_id}\|{output_namespace}\|{output_name}`. |
 | `hosting_workspace_id` | `STRING` | Workspace GUID where the copy statement/notebook ran. |
 | `hosting_workspace_name` | `STRING` | Display name of `hosting_workspace_id`. |
 | `hosting_item_id` | `STRING` | Warehouse item GUID (Warehouse engine) or notebook item GUID via `trident.artifact.id` (Spark/Kafka engine) where the copy ran. |
@@ -160,9 +162,9 @@ engine.** This is the core fact table the whole solution exists to populate.
 | `dest_table` | `STRING` | Destination table name the SELECT/write was saved into. |
 | `source_column_count` | `INT` | Total column count of the shortcut source table. |
 | `dest_column_count` | `INT` | Column count actually written to the destination table. |
-| `retained_column_count` | `INT` | Number of destination columns considered retained from the source (capped at `source_column_count`; Spark/Kafka bases this on `DIRECT`/`IDENTITY` OpenLineage column-lineage facets, a stricter definition than the Warehouse engine's name-based match). |
-| `retention_pct` | `DOUBLE` | `retained_column_count / source_column_count * 100`. |
-| `is_select_star` | `BOOLEAN` | TRUE if the statement used `SELECT *` from the shortcut (Warehouse engine) / retained all columns (Spark/Kafka engine). |
+| `retained_column_count` | `INT` | Number of output columns considered retained from the source. Warehouse uses the parsed destination-list length capped at `source_column_count`, without intersecting source names or tracing expressions; derived projections can inflate it. Spark/Kafka counts output lineage entries with nonempty input fields all carrying an `IDENTITY` transformation subtype (native DIRECT/IDENTITY convention); the current calculation does not deduplicate source fields or cap the result, so repeated identity projections can inflate it. |
+| `retention_pct` | `DOUBLE` | `retained_column_count / source_column_count * 100`, rounded to one decimal before the threshold comparison in both engines. |
+| `is_select_star` | `BOOLEAN` | Warehouse: statement matched `SELECT * FROM`. Spark/Kafka: retained count and destination column count both equal input column count. All source columns plus derived columns ordinarily qualify through the separate retention comparison instead. |
 | `is_shortcut_read_and_saved_as_is` | `BOOLEAN` | TRUE if `is_select_star` OR `retention_pct > threshold_pct_at_detection` — the flag this whole solution exists to raise. |
 | `threshold_pct_at_detection` | `DOUBLE` | Configurable retention threshold (`config.detection.columnRetentionThresholdPercent`) in effect when this row was computed. |
 | `copy_event_starttime` | `STRING` | Start time of the source query/write (kept as STRING, not TIMESTAMP, to avoid a Delta schema-merge conflict encountered during implementation). |

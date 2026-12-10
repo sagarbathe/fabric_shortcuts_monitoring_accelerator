@@ -1,0 +1,41 @@
+# Sample only. Copy to rayfin/rayfin.yml and replace every REPLACE_WITH_* value.
+# Do not deploy this template without reviewing its protected auth settings.
+id: shortcut-monitoring-app
+name: Shortcut Monitoring App
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    expiryInMinutes: 60
+    fabric:
+      enabled: true
+      externalEntraExchange: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - https://REPLACE_WITH_PROTECTED_APP_HOST
+  data:
+    enabled: false
+    allowIntrospection: false
+  storage:
+    enabled: false
+  staticHosting:
+    enabled: true
+    assetAccess: protected
+    embedded:
+      only: false
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+  functions:
+    enabled: false
+connectors:
+  - name: monitoring
+    type: fabric-semanticmodel
+    config:
+      workspaceId: REPLACE_WITH_WORKSPACE_ID
+      itemId: REPLACE_WITH_SEMANTIC_MODEL_ID
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

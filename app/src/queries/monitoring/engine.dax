@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'FactCopyEvent'[engine],
+    /*__FILTER_ARGUMENTS__*/
+    "Flagged", [Flagged Copy Events],
+    "Events", [Total Copy Events]
+)
+ORDER BY [Events] DESC

@@ -1,0 +1,12 @@
+{
+  "mark": { "type": "bar", "cornerRadiusEnd": 5 },
+  "encoding": {
+    "y": { "field": "Workspace", "type": "nominal", "title": null, "sort": "-x", "axis": { "labelLimit": 220 } },
+    "x": { "field": "Flagged", "type": "quantitative", "title": "Saved-as-is events", "axis": { "tickMinStep": 1 } },
+    "tooltip": [
+      { "field": "Workspace", "type": "nominal" },
+      { "field": "Flagged", "type": "quantitative", "title": "Saved as is" },
+      { "field": "Events", "type": "quantitative", "title": "All detected events" }
+    ]
+  }
+}

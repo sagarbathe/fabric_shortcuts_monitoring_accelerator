@@ -1,5 +1,18 @@
 ﻿# Shortcut "Read-and-Save-As-Is" Monitoring Solution — Design Document
 
+> **Current reader path:** [README](../../README.md), [configuration](../guides/configuration.md),
+> [detection and data model](../guides/detection-and-data-model.md), and
+> [app source/setup](../guides/app.md). This document preserves target-state design
+> and implementation history, including planned Dataflow/Copy engines and known gaps.
+> Where historical prose differs, current notebooks take precedence: both implemented
+> detectors use `is_select_star OR retention_pct > threshold` (strictly `>`, default 80),
+> not `>=`. Spark ingestion currently includes Eventhouse raw capture and Lakehouse
+> staging before COMPLETE-event evaluation. The repository has a five-page report
+> including User Analysis and the actual read-only app source; older "not built"
+> analytics statements below are historical. The app reads the Direct Lake semantic
+> model, not SQL tables directly. Activator alerts and Dataflow/Copy engines remain
+> unimplemented. Existing design additions are retained below.
+
 **Status:** Living document. Sections 0–12 are the original solution design (target-state
 architecture) — this covers **all three** originally-scoped engines (Spark, Warehouse, Dataflow
 Gen2). Section 13 records the **actual implementation** built and validated in the tenant

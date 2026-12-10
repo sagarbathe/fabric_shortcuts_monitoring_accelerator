@@ -1,0 +1,6 @@
+{
+  "tenantId": "REPLACE_WITH_TENANT_ID",
+  "workspaceId": "REPLACE_WITH_WORKSPACE_ID",
+  "semanticModelId": "REPLACE_WITH_SEMANTIC_MODEL_ID",
+  "reportId": ""
+}

@@ -1,0 +1,15 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'FactCopyEvent'[hosting_workspace_name],
+    'FactCopyEvent'[engine],
+    'FactCopyEvent'[matched_shortcut_name],
+    'FactCopyEvent'[dest_table],
+    'FactCopyEvent'[is_shortcut_read_and_saved_as_is],
+    'FactCopyEvent'[is_select_star],
+    'FactCopyEvent'[threshold_pct_at_detection],
+    /*__FILTER_ARGUMENTS__*/
+    "Events", [Total Copy Events],
+    "Retention", [Avg Retention %],
+    "LatestDetected", [Copy Event Detected At]
+)
+ORDER BY [Events] DESC

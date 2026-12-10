@@ -1,0 +1,18 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    /*__FILTER_ARGUMENTS__*/
+    "Shortcuts", [Total Shortcuts],
+    "Internal", [Internal OneLake Shortcuts],
+    "External", [External Shortcuts],
+    "CopyEvents", [Total Copy Events],
+    "Flagged", [Flagged Copy Events],
+    "FlaggedShare", [Flagged %],
+    "DuplicateGroups", [Duplicate Groups],
+    "DuplicateMembers", [Duplicate Shortcuts (rows)],
+    "Added", [Shortcuts Added],
+    "Removed", [Shortcuts Removed],
+    "LatestInventory", MAX('DimShortcut'[snapshot_ts]),
+    "LatestDetection", [Copy Event Detected At],
+    "ObservedWorkspaces", DISTINCTCOUNT('DimShortcut'[hosting_workspace_id]),
+    "OrphanedCopyEvents", [Copy Events - Orphaned Source]
+)

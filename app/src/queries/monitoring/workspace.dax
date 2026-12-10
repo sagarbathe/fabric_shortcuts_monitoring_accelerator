@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimShortcut'[hosting_workspace_name],
+    /*__FILTER_ARGUMENTS__*/
+    "Flagged", [Flagged Copy Events],
+    "Events", [Total Copy Events]
+)
+ORDER BY [Flagged] DESC
